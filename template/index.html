@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Sistema de Rutas</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/vis-network@9.1.6/dist/vis-network.min.js"></script>
+</head>
+<body>
+    <h1>🗺️ Sistema de Rutas</h1>
+
+    <form action="/ruta" method="post">
+        <label>Ciudad origen:</label>
+        <select name="origen" required>
+            {% for c in ciudades %}
+                <option value="{{ c }}">{{ c }}</option>
+            {% endfor %}
+        </select>
+
+        <label>Ciudad destino:</label>
+        <select name="destino" required>
+            {% for c in ciudades %}
+                <option value="{{ c }}">{{ c }}</option>
+            {% endfor %}
+        </select>
+
+        <button type="submit">Buscar Ruta Más Corta</button>
+    </form>
+
+    <div id="mynetwork"></div>
+
+    <script src="{{ url_for('static', filename='graph.js') }}"></script>
+</body>
+</html>

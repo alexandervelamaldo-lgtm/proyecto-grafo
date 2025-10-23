@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Resultado de Ruta</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>Ruta más corta entre {{ origen }} y {{ destino }}</h1>
+    <p><strong>Camino:</strong> {{ ' → '.join(camino) }}</p>
+    <p><strong>Distancia total:</strong> {{ distancia }} km</p>
+
+    <a href="/">Volver al inicio</a>
+</body>
+</html>
